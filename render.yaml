@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: grademate-backend
+    env: python
+    plan: free
+    buildCommand: cd Backend && pip install -r requirements.txt
+    startCommand: cd Backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: CORS_ORIGINS
+        value: https://gradematelk.vercel.app,https://*.vercel.app
+      - key: GEMINI_API_KEY
+        value: AIzaSyDjPct6uE3e4Ytsbvyi_N6Ptos8i6LJgaU
+      # Add your database configuration here
+      # - key: DB_HOST
+      #   value: your-database-host
+      # - key: DB_USER
+      #   value: your-database-user
+      # - key: DB_PASS
+      #   value: your-database-password
+      # - key: DB_NAME
+      #   value: your-database-name
